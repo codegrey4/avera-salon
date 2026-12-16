@@ -17,7 +17,7 @@ Add the Vercel link here after deploying.
 
 * Responsive design for desktop and phone
 * Soft, elegant, editorial look in sage and ivory
-* Full-screen hero with a rounded photo frame
+* Full-screen hero with a rounded colour frame and arched salon photo
 * Services menu with hair, nails, skin and bridal filters, priced in AED
 * Captioned gallery
 * Auto-sliding reviews carousel with arrows and swipe

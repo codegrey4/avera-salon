@@ -92,26 +92,27 @@ h3{font-size:1.35rem;line-height:1.2}
 @media(min-width:960px){.menu{display:flex}.burger,.drawer{display:none}}
 
 /* hero */
-.hero{height:100svh;min-height:600px;padding:calc(var(--bar) + var(--nav)) 12px 12px}
-.hero-frame{position:relative;height:100%;border-radius:clamp(22px,3vw,40px);overflow:hidden;background:var(--sage);isolation:isolate}
-.hero-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.06);animation:kb 2.4s var(--ease) forwards}
-@keyframes kb{to{transform:scale(1)}}
-.hero-frame::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(38,48,43,0) 30%,rgba(38,48,43,.78) 100%)}
-.hero-in{position:absolute;z-index:2;inset:auto 0 0 0;padding:clamp(1.4rem,4vw,3.6rem);display:flex;flex-direction:column;gap:1.3rem;color:#fff}
-.hero-in .eyebrow{color:#fff;margin:0}
-.hero-in h1{max-width:12ch}
-.hero-in h1 em{color:var(--mist)}
-.hero-in p{max-width:30rem;color:rgba(255,255,255,.9);font-size:1rem}
+.hero{height:100svh;min-height:640px;padding:calc(var(--bar) + var(--nav)) 12px 12px}
+.hero-frame{position:relative;height:100%;border-radius:clamp(22px,3vw,40px);overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#6f8c78 0%,var(--forest) 45%,#2f453a 100%);color:#fff;display:flex;flex-direction:column;gap:1.4rem;padding:clamp(1.4rem,4vw,3.6rem)}
+.hero-main{display:flex;flex-direction:column;gap:1.2rem;justify-content:center;min-height:0}
+.hero-main .eyebrow{color:var(--mist);margin:0}
+.hero-main h1 em{color:var(--mist)}
+.hero-main p{max-width:30rem;color:rgba(255,255,255,.9);font-size:1rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-fig{position:relative;flex:1;min-height:150px;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--sage)}
+.hero-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.06);animation:kb 2.4s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
 .hero-card{display:none}
+@media(max-width:959px){.hero-fig{border-radius:28px 28px 24px 24px}.hero-main p{font-size:.95rem}}
 @media(min-width:960px){
-  .hero-in{flex-direction:row;align-items:flex-end;justify-content:space-between}
-  .hero-main{display:flex;flex-direction:column;gap:1.4rem}
-  .hero-card{display:block;min-width:250px;padding:1.3rem 1.5rem;border-radius:22px;background:rgba(246,243,236,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3)}
-  .hero-card b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin-top:.3rem}
-  .hero-card span{font-size:.85rem;color:rgba(255,255,255,.88)}
+  .hero-frame{flex-direction:row;align-items:stretch;gap:clamp(2rem,5vw,5rem)}
+  .hero-main{flex:1 1 55%;justify-content:flex-end;gap:1.5rem}
+  .hero-fig{flex:0 1 38%;max-width:520px;margin-inline-start:auto}
+  .hero-card{display:block;position:absolute;inset:auto auto 1.4rem 1.4rem;min-width:220px;padding:1.1rem 1.3rem;border-radius:20px;background:rgba(246,243,236,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);z-index:2}
+  html[dir=rtl] .hero-card{inset:auto 1.4rem 1.4rem auto}
+  .hero-card b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.2;margin-top:.2rem}
+  .hero-card span{font-size:.85rem;color:rgba(255,255,255,.92)}
 }
-@media(max-width:959px){.hero-main{display:flex;flex-direction:column;gap:1.2rem}}
 
 /* services */
 .svc-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.6rem;margin-bottom:2.4rem}
@@ -249,17 +250,17 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
 <main>
 <section class="hero" id="home">
   <div class="hero-frame">
-    <img src="images/hero.jpg" alt="A woman with long, glossy wavy chestnut hair in a bright, airy salon" fetchpriority="high">
-    <div class="hero-in">
-      <div class="hero-main">
-        <div class="eyebrow label"><span data-ar="صالون نسائي · دبي">Ladies' salon · Dubai</span></div>
-        <h1 data-ar="تألقي <em>بطريقتك</em> الخاصة">Glow in <em>your own</em> way.</h1>
-        <p data-ar="قص وصبغ وعناية بالأظافر والبشرة وإطلالات العروس، بلمسة هادئة وأنيقة في قلب دبي.">Hair, nails, skin and bridal styling, delivered with a calm, considered touch in the heart of Dubai.</p>
-        <div class="hero-cta">
-          <a class="btn btn-light" href="#visit" data-ar="احجزي موعدك">Book your visit</a>
-          <a class="btn btn-line" href="#services" data-ar="استكشفي الخدمات">Explore services</a>
-        </div>
+    <div class="hero-main">
+      <div class="eyebrow label"><span data-ar="صالون نسائي · دبي">Ladies' salon · Dubai</span></div>
+      <h1 data-ar="تألقي <em>بطريقتك</em> الخاصة">Glow in <em>your own</em> way.</h1>
+      <p data-ar="قص وصبغ وعناية بالأظافر والبشرة وإطلالات العروس، بلمسة هادئة وأنيقة في قلب دبي.">Hair, nails, skin and bridal styling, delivered with a calm, considered touch in the heart of Dubai.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#visit" data-ar="احجزي موعدك">Book your visit</a>
+        <a class="btn btn-line" href="#services" data-ar="استكشفي الخدمات">Explore services</a>
       </div>
+    </div>
+    <div class="hero-fig">
+      <img src="images/story-salon.jpg" alt="Salon corner with a sage velvet chair, round brass mirror and eucalyptus" fetchpriority="high">
       <div class="hero-card"><span data-ar="مفتوح اليوم">Open today</span><b id="todayHrs" dir="ltr">10:00 – 21:00</b><span data-ar="٣ فروع في دبي">3 studios across Dubai</span></div>
     </div>
   </div>
