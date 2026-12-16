@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVÈRA — Ladies' Salon, Dubai</title>
+<meta name="description" content="AVÈRA is a ladies' salon for hair, nails, skin and bridal styling. Glow in your own way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{
+  --ivory:#F6F3EC; --mist:#E3EADF; --sage:#9CAF9A; --forest:#4F6B5A; --ink:#26302B; --off:#FCFBF7;
+  --line:rgba(38,48,43,.14); --muted:rgba(38,48,43,.74);
+  --serif:'Bodoni Moda',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --pad:clamp(1.25rem,5vw,4.5rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --bar:78px; --nav:68px;
+  --h:clamp(2.1rem,8.4vw,3.4rem);
+}
+@media(min-width:520px){:root{--bar:58px}}
+@media(min-width:760px){:root{--bar:40px}}
+@media(min-width:960px){:root{--h:clamp(2.8rem,4.3vw,4rem)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--nav) + 8px)}
+html,body{overflow-x:clip}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+section{padding-block:clamp(4.5rem,10vw,8rem)}
+.label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.eyebrow{display:flex;align-items:center;gap:.9rem;color:var(--forest);margin-bottom:1.2rem}
+.eyebrow::before{content:"";width:2rem;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1,h2{font-size:var(--h);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--forest)}
+h3{font-size:1.35rem;line-height:1.2}
+.lead{font-size:1.05rem;color:var(--muted);max-width:34rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.8rem 1.6rem;border-radius:999px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:1px solid var(--forest);transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--forest);color:var(--off)}
+.btn-solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--forest);color:var(--off)}
+.btn-light{background:var(--off);color:var(--ink);border-color:var(--off)}
+.btn-light:hover{background:var(--mist);border-color:var(--mist)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+.btn-sm{min-height:40px;padding:.55rem 1.1rem;font-size:.68rem;letter-spacing:.1em}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+/* concept bar */
+.concept{position:fixed;inset:0 0 auto 0;z-index:80;min-height:var(--bar);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .9rem;padding:.4rem 1rem;background:var(--ink);color:var(--ivory);font-size:.74rem;line-height:1.35;text-align:center}
+.concept b{font-weight:700}
+.concept a{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .8rem;border-radius:999px;background:var(--sage);color:var(--ink);font-weight:700;white-space:nowrap}
+.concept a:hover{background:var(--mist)}
+@media(min-width:760px){.concept{font-size:.8rem}}
+
+/* nav */
+.nav{position:fixed;inset:var(--bar) 0 auto 0;z-index:60;height:var(--nav);transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(246,243,236,.93);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{display:flex;flex-direction:column;line-height:1;min-width:0}
+.brand b{font-family:var(--serif);font-weight:500;font-size:1.55rem;letter-spacing:.14em}
+.brand span{font-size:.62rem;letter-spacing:.06em;color:var(--forest);font-weight:600;margin-top:.3rem;white-space:nowrap}
+.menu{display:none;gap:2.2rem}
+.menu a{font-size:.8rem;font-weight:600;letter-spacing:.08em;position:relative;padding-block:.4rem}
+.menu a::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--forest);transform:scaleX(0);transition:transform .35s var(--ease)}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.nav-r{display:flex;align-items:center;gap:.5rem}
+.lang{min-width:44px;min-height:40px;padding:0 .6rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:700}
+.lang:hover{background:var(--mist)}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.drawer{position:fixed;inset:calc(var(--bar) + var(--nav)) 0 0 0;z-index:55;background:var(--ivory);padding:2rem var(--pad);display:flex;flex-direction:column;gap:.2rem;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s var(--ease),visibility .35s}
+.drawer.open{opacity:1;transform:none;visibility:visible}
+.drawer a.dl{font-family:var(--serif);font-size:1.9rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+@media(min-width:960px){.menu{display:flex}.burger,.drawer{display:none}}
+
+/* hero */
+.hero{height:100svh;min-height:600px;padding:calc(var(--bar) + var(--nav)) 12px 12px}
+.hero-frame{position:relative;height:100%;border-radius:clamp(22px,3vw,40px);overflow:hidden;background:var(--sage);isolation:isolate}
+.hero-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.06);animation:kb 2.4s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero-frame::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(38,48,43,0) 30%,rgba(38,48,43,.78) 100%)}
+.hero-in{position:absolute;z-index:2;inset:auto 0 0 0;padding:clamp(1.4rem,4vw,3.6rem);display:flex;flex-direction:column;gap:1.3rem;color:#fff}
+.hero-in .eyebrow{color:#fff;margin:0}
+.hero-in h1{max-width:12ch}
+.hero-in h1 em{color:var(--mist)}
+.hero-in p{max-width:30rem;color:rgba(255,255,255,.9);font-size:1rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-card{display:none}
+@media(min-width:960px){
+  .hero-in{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .hero-main{display:flex;flex-direction:column;gap:1.4rem}
+  .hero-card{display:block;min-width:250px;padding:1.3rem 1.5rem;border-radius:22px;background:rgba(246,243,236,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3)}
+  .hero-card b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin-top:.3rem}
+  .hero-card span{font-size:.85rem;color:rgba(255,255,255,.88)}
+}
+@media(max-width:959px){.hero-main{display:flex;flex-direction:column;gap:1.2rem}}
+
+/* services */
+.svc-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.6rem;margin-bottom:2.4rem}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:.2rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:.5rem 1.3rem;border-radius:999px;border:1px solid var(--line);font-size:.78rem;font-weight:600;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
+.tab:hover{border-color:var(--forest)}
+.tab[aria-pressed=true]{background:var(--forest);color:var(--off);border-color:var(--forest)}
+.svc{display:grid;gap:2rem}
+.svc-fig{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:var(--mist)}
+.svc-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+.svc-fig img.on{opacity:1}
+.svc-list li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1.5rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line);animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+.svc-list li:first-child{border-top:1px solid var(--line)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.svc-list h3{font-size:1.25rem}
+.svc-list p{grid-column:1;font-size:.9rem;color:var(--muted)}
+.svc-price{grid-row:1;grid-column:2;font-family:var(--serif);font-size:1.25rem;white-space:nowrap}
+.svc-price small{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;color:var(--forest);font-weight:700;margin-inline-end:.25rem}
+.svc-meta{grid-column:1;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);font-weight:600}
+.note{margin-top:1.4rem;font-size:.82rem;color:var(--muted)}
+@media(min-width:960px){.svc{grid-template-columns:5fr 7fr;gap:4.5rem;align-items:start}.svc-fig{aspect-ratio:4/5;position:sticky;top:calc(var(--bar) + var(--nav) + 1.5rem)}}
+
+/* about */
+.about{background:var(--mist)}
+.about-g{display:grid;gap:3rem}
+.about-txt p{margin-top:1.2rem;color:var(--muted);max-width:34rem}
+.vals{display:grid;gap:1.2rem;margin-top:2.2rem}
+.vals li{display:flex;gap:1.2rem;align-items:baseline;padding-top:1.1rem;border-top:1px solid var(--line)}
+.vals b{font-family:var(--serif);font-weight:400;font-size:1.6rem;color:var(--forest);min-width:2.4rem}
+.vals span{font-size:.95rem}
+.about-img{position:relative;padding-bottom:18%}
+.about-img .a1{width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px}
+.about-img .a2{position:absolute;inset:auto 0 0 auto;width:46%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--mist)}
+@media(min-width:960px){.about-g{grid-template-columns:1fr 1fr;gap:6rem;align-items:center}.about-img .a1{width:80%}}
+
+/* gallery */
+.gal-head{max-width:36rem;margin-bottom:2.6rem}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.gal figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;transition:transform .8s var(--ease)}
+.gal figure .im{overflow:hidden;border-radius:22px}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{padding-top:.7rem;font-size:.85rem;color:var(--muted)}
+.gal figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--ink)}
+@media(min-width:760px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}.gal figure:nth-child(3n+2){margin-top:3rem}}
+
+/* reviews */
+.rev-sec{background:var(--ink);color:var(--ivory)}
+.rev-sec .eyebrow{color:var(--sage)}
+.rev-sec h2 em{color:var(--sage)}
+.rev-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.4rem;margin-bottom:2.4rem}
+.arrows{display:flex;gap:.6rem}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,243,236,.35);display:grid;place-items:center;font-size:1.1rem;transition:background .3s,color .3s}
+.arrow:hover{background:var(--ivory);color:var(--ink)}
+html[dir=rtl] .arrow span{display:inline-block;transform:scaleX(-1)}
+.rv{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rv::-webkit-scrollbar{display:none}
+.rev{flex:0 0 100%;min-width:0;scroll-snap-align:start;border:1px solid rgba(246,243,236,.2);border-radius:24px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
+@media(min-width:700px){.rev{flex-basis:calc((100% - 1.2rem)/2)}}
+@media(min-width:1040px){.rev{flex-basis:calc((100% - 2.4rem)/3)}}
+.stars{color:var(--sage);letter-spacing:.2em;font-size:.9rem}
+.rev blockquote{font-family:var(--serif);font-size:1.2rem;line-height:1.5}
+.rev cite{font-style:normal;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-top:auto}
+.dots{display:flex;gap:.5rem;margin-top:1.6rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(246,243,236,.3);transition:background .3s,width .3s var(--ease)}
+.dots i.on{background:var(--sage);width:26px;border-radius:8px}
+
+/* visit */
+.visit-g{display:grid;gap:2.4rem}
+.hrs{margin-top:1.8rem}
+.hrs li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hrs li:first-child{border-top:1px solid var(--line)}
+.hrs li.today{color:var(--forest);font-weight:700}
+.contact{margin-top:1.6rem;display:grid;gap:.3rem;font-size:.95rem;color:var(--muted)}
+.contact b{color:var(--ink);font-weight:600}
+.locs{display:flex;flex-direction:column;gap:.6rem;margin-top:1.8rem}
+.locs button{text-align:start;padding:.9rem 1.2rem;border:1px solid var(--line);border-radius:18px;transition:background .3s,border-color .3s;min-height:56px}
+.locs button b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.locs button span{font-size:.8rem;color:var(--muted)}
+.locs button.on{background:var(--forest);border-color:var(--forest);color:var(--off)}
+.locs button.on span{color:rgba(252,251,247,.85)}
+.map-w{position:relative;border-radius:28px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+#map{position:absolute;inset:0;z-index:1;direction:ltr;background:var(--mist)}
+.pinm{width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--forest);transform:rotate(-45deg);border:3px solid var(--off);box-shadow:0 6px 14px rgba(0,0,0,.28);transition:background .3s,transform .3s var(--ease)}
+.pinm.on{background:var(--ink);transform:rotate(-45deg) scale(1.15)}
+.leaflet-popup-content{font-family:var(--sans);font-size:.85rem;line-height:1.4}
+.leaflet-container{font-family:var(--sans)}
+@media(min-width:960px){.visit-g{grid-template-columns:5fr 7fr;gap:4rem;align-items:stretch}.map-w{min-height:560px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:1.2rem;font-size:.74rem;color:var(--muted)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;white-space:nowrap}
+footer b{font-family:var(--serif);font-weight:500;letter-spacing:.14em;color:var(--ink);font-size:.95rem}
+footer span{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:760px){footer{font-size:.8rem}}
+
+/* arabic */
+html[dir=rtl] body{font-family:var(--ar)}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand b,html[dir=rtl] .svc-price,html[dir=rtl] .rev blockquote,html[dir=rtl] .drawer a.dl,html[dir=rtl] .vals b,html[dir=rtl] .hero-card b,html[dir=rtl] .gal figcaption b,html[dir=rtl] .locs button b,html[dir=rtl] footer b{font-family:var(--ar);font-weight:600}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] h1,html[dir=rtl] h2{line-height:1.35}
+html[dir=rtl] .rev blockquote{line-height:1.8}
+html[dir=rtl] .hero-in h1{max-width:14ch}
+</style>
+</head>
+<body>
+
+<div class="concept"><span data-ar="موقع تجريبي — تصميم مفهومي من CodeGrey. تريد موقعا لنشاطك؟">Sample website — concept design by <b>CodeGrey</b>. Want one for your business?</span><a id="cbar" href="https://wa.me/971504753239?text=Hi%2C%20I%20saw%20the%20AV%C3%88RA%20sample%20website%20and%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><span data-ar="راسلنا على واتساب">WhatsApp us</span> ↗</a></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="AVÈRA"><b data-ar="أفيرا">AVÈRA</b><span data-ar="تألقي بطريقتك الخاصة">Glow in your own way.</span></a>
+    <nav class="menu" aria-label="Main">
+      <a class="lk" href="#services" data-ar="الخدمات">Services</a>
+      <a class="lk" href="#about" data-ar="قصتنا">Our story</a>
+      <a class="lk" href="#gallery" data-ar="المعرض">Gallery</a>
+      <a class="lk" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
+      <a class="lk" href="#visit" data-ar="زورينا">Visit</a>
+    </nav>
+    <div class="nav-r">
+      <button class="lang" type="button" aria-label="Switch language">عربي</button>
+      <a class="btn btn-solid btn-sm" href="#visit" data-ar="احجزي الآن">Book now</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a class="dl" href="#services" data-ar="الخدمات">Services</a>
+  <a class="dl" href="#about" data-ar="قصتنا">Our story</a>
+  <a class="dl" href="#gallery" data-ar="المعرض">Gallery</a>
+  <a class="dl" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
+  <a class="dl" href="#visit" data-ar="زورينا">Visit</a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-frame">
+    <img src="images/hero.jpg" alt="A woman with long, glossy wavy chestnut hair in a bright, airy salon" fetchpriority="high">
+    <div class="hero-in">
+      <div class="hero-main">
+        <div class="eyebrow label"><span data-ar="صالون نسائي · دبي">Ladies' salon · Dubai</span></div>
+        <h1 data-ar="تألقي <em>بطريقتك</em> الخاصة">Glow in <em>your own</em> way.</h1>
+        <p data-ar="قص وصبغ وعناية بالأظافر والبشرة وإطلالات العروس، بلمسة هادئة وأنيقة في قلب دبي.">Hair, nails, skin and bridal styling, delivered with a calm, considered touch in the heart of Dubai.</p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#visit" data-ar="احجزي موعدك">Book your visit</a>
+          <a class="btn btn-line" href="#services" data-ar="استكشفي الخدمات">Explore services</a>
+        </div>
+      </div>
+      <div class="hero-card"><span data-ar="مفتوح اليوم">Open today</span><b id="todayHrs" dir="ltr">10:00 – 21:00</b><span data-ar="٣ فروع في دبي">3 studios across Dubai</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <div class="eyebrow label"><span data-ar="قائمة الخدمات">The menu</span></div>
+        <h2 data-ar="خدمات <em>بأسعار</em> واضحة">Services, <em>clearly</em> priced</h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Service categories">
+        <button class="tab" type="button" data-f="hair" aria-pressed="true" data-ar="الشعر">Hair</button>
+        <button class="tab" type="button" data-f="nails" aria-pressed="false" data-ar="الأظافر">Nails</button>
+        <button class="tab" type="button" data-f="skin" aria-pressed="false" data-ar="البشرة">Skin</button>
+        <button class="tab" type="button" data-f="bridal" aria-pressed="false" data-ar="العروس">Bridal</button>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-fig" aria-hidden="true">
+        <img class="on" data-c="hair" src="images/svc-hair.jpg" alt="" loading="lazy">
+        <img data-c="nails" src="images/svc-nails.jpg" alt="" loading="lazy">
+        <img data-c="skin" src="images/svc-skin.jpg" alt="" loading="lazy">
+        <img data-c="bridal" src="images/svc-bridal.jpg" alt="" loading="lazy">
+      </div>
+      <div>
+        <ul class="svc-list" id="svcList" aria-live="polite"></ul>
+        <p class="note" data-ar="جميع الأسعار بالدرهم الإماراتي وتشمل ضريبة القيمة المضافة. تختلف الأسعار حسب طول الشعر.">All prices in AED, VAT included. Hair services vary by length and thickness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-g">
+    <div class="about-txt reveal">
+      <div class="eyebrow label"><span data-ar="قصتنا">Our story</span></div>
+      <h2 data-ar="جمال <em>هادئ</em> يشبهك">Quiet beauty, <em>made</em> for you</h2>
+      <p data-ar="بدأت أفيرا عام 2019 من فكرة بسيطة: أن تغادري الصالون وأنت تشعرين بأنك أنت، ولكن بأفضل صورة. لا نطارد صيحات عابرة، بل نصغي إليك ونصمم إطلالة تناسب ملامحك وأسلوب حياتك.">AVÈRA began in 2019 with a simple idea: you should leave the chair feeling like yourself, only brighter. We don't chase passing trends. We listen first, then shape a look that suits your features and your life.</p>
+      <p data-ar="في استوديوهاتنا الثلاثة في دبي، تعمل مصففات وخبيرات عناية مدربات على أرقى المنتجات، في أجواء مريحة وخاصة تمنحك وقتا لنفسك.">Across our three Dubai studios, our stylists and skin therapists work with carefully chosen products in calm, private spaces that give you time for yourself.</p>
+      <ul class="vals">
+        <li><b>01</b><span data-ar="استشارة قبل كل خدمة، دون استعجال">A consultation before every service, never rushed</span></li>
+        <li><b>02</b><span data-ar="منتجات لطيفة على الشعر والبشرة">Gentle, quality products for hair and skin</span></li>
+        <li><b>03</b><span data-ar="مساحات خاصة ومريحة للسيدات فقط">Private, comfortable spaces for women only</span></li>
+      </ul>
+    </div>
+    <div class="about-img reveal" style="--d:.15s">
+      <img class="a1" src="images/story-bun.jpg" alt="A woman with a sleek low bun, seen from behind, in a sage and ivory salon" loading="lazy">
+      <img class="a2" src="images/story-salon.jpg" alt="Salon corner with a sage velvet chair and round brass mirror" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <div class="eyebrow label"><span data-ar="المعرض">Gallery</span></div>
+      <h2 data-ar="لمحات من <em>أفيرا</em>">A glimpse of <em>AVÈRA</em></h2>
+    </div>
+    <div class="gal">
+      <figure class="reveal"><div class="im"><img src="images/gallery-balayage.jpg" alt="Honey balayage highlights on long hair" loading="lazy"></div><figcaption><b data-ar="بالياج عسلي">Honey balayage</b><span data-ar="ألوان ناعمة تتدرج بسلاسة">Soft colour that grows out gracefully</span></figcaption></figure>
+      <figure class="reveal" style="--d:.1s"><div class="im"><img src="images/svc-bridal.jpg" alt="Bridal braided updo with pearl pins and a lace veil" loading="lazy"></div><figcaption><b data-ar="تسريحة العروس">The bridal updo</b><span data-ar="جدائل ولآلئ تحت طرحة من الدانتيل">Braids, pearls and a lace veil</span></figcaption></figure>
+      <figure class="reveal" style="--d:.2s"><div class="im"><img src="images/svc-hair.jpg" alt="A stylist brushing long glossy chestnut hair" loading="lazy"></div><figcaption><b data-ar="لمعان الحرير">Silk finish</b><span data-ar="تجفيف وتصفيف بلمعة تدوم">A blow-dry with shine that lasts</span></figcaption></figure>
+      <figure class="reveal"><div class="im"><img src="images/svc-nails.jpg" alt="Manicured hands with pale sage nail polish" loading="lazy"></div><figcaption><b data-ar="مانيكير ناعم">Sage manicure</b><span data-ar="درجات هادئة تناسب كل مناسبة">Quiet tones for every occasion</span></figcaption></figure>
+      <figure class="reveal" style="--d:.1s"><div class="im"><img src="images/svc-skin.jpg" alt="A woman relaxing with a clay facial mask" loading="lazy"></div><figcaption><b data-ar="طقس الطين">The clay ritual</b><span data-ar="تنقية عميقة وبشرة متوهجة">Deep purifying for a clear glow</span></figcaption></figure>
+      <figure class="reveal" style="--d:.2s"><div class="im"><img src="images/story-salon.jpg" alt="Salon interior with sage velvet chair and round mirror" loading="lazy"></div><figcaption><b data-ar="ركنك الخاص">Your corner</b><span data-ar="أجواء مريحة ونور طبيعي">Calm space and natural light</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rev-sec" id="reviews">
+  <div class="wrap">
+    <div class="rev-top reveal">
+      <div>
+        <div class="eyebrow label"><span data-ar="آراء الضيفات">Kind words</span></div>
+        <h2 data-ar="كلمات من <em>ضيفاتنا</em>">Words from <em>our guests</em></h2>
+      </div>
+      <div class="arrows"><button class="arrow rv-prev" type="button" aria-label="Previous review"><span>←</span></button><button class="arrow rv-next" type="button" aria-label="Next review"><span>→</span></button></div>
+    </div>
+    <div class="rv" id="rv" tabindex="0" aria-label="Guest reviews">
+      <article class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-ar="«أول مرة أخرج من الصالون وشعري كما تخيلته تماما. البالياج جاء ناعما وطبيعيا.»">“The first time I've left a salon with exactly the hair I imagined. The balayage is soft and natural.”</blockquote><cite data-ar="ليلى ا. — جميرا">Layla A. — Jumeirah</cite></article>
+      <article class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-ar="«كانت تسريحة زفافي حلما. حضرنا التجربة قبل الموعد وكان كل شيء هادئا ومنظما.»">“My bridal hair was a dream. The trial beforehand made the wedding morning calm and unhurried.”</blockquote><cite data-ar="سارة م. — داون تاون">Sara M. — Downtown</cite></article>
+      <article class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-ar="«الجلسة والمكان والنظافة، كل شيء راق. أنصح بجلسة الطين للبشرة.»">“The space, the care, the cleanliness, all beautiful. The clay facial left my skin glowing for days.”</blockquote><cite data-ar="نورة ك. — المرسى">Noura K. — Marina</cite></article>
+      <article class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-ar="«ما أحبه أنهم يسمعون أولا. لم يحاولوا بيعي شيئا، فقط نصحوني بما يناسب شعري.»">“What I love is that they listen first. No upselling, just honest advice for my hair.”</blockquote><cite data-ar="إيميلي ر. — جميرا">Emily R. — Jumeirah</cite></article>
+      <article class="rev"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-ar="«مانيكير متقن ودرجات ألوان راقية. صرت أحجز كل أسبوعين دون تردد.»">“Immaculate manicures and such refined colours. I now book every two weeks without thinking.”</blockquote><cite data-ar="حصة ا. — داون تاون">Hessa A. — Downtown</cite></article>
+    </div>
+    <div class="dots" id="rvdots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit-g">
+    <div class="reveal">
+      <div class="eyebrow label"><span data-ar="زورينا">Visit us</span></div>
+      <h2 data-ar="يسعدنا <em>استقبالك</em>">We'd love to <em>see you</em></h2>
+      <ul class="hrs" id="hrs">
+        <li data-d="6,0,1,2,3,4"><span data-ar="السبت – الخميس">Saturday – Thursday</span><span dir="ltr">10:00 – 21:00</span></li>
+        <li data-d="5"><span data-ar="الجمعة">Friday</span><span dir="ltr">14:00 – 21:00</span></li>
+      </ul>
+      <div class="contact"><span><b data-ar="للحجز:">Reservations:</b> <bdi dir="ltr">+971 4 555 0142</bdi></span><span><b data-ar="البريد:">Email:</b> hello@avera-salon.example</span></div>
+      <div class="locs" id="locs">
+        <button type="button" class="on"><b data-ar="داون تاون">Downtown</b><span data-ar="البوليفارد · قرب دبي مول">Boulevard · near Dubai Mall</span></button>
+        <button type="button"><b data-ar="جميرا">Jumeirah</b><span data-ar="جميرا 1 · قرب لامير">Jumeirah 1 · near La Mer</span></button>
+        <button type="button"><b data-ar="مرسى دبي">Dubai Marina</b><span data-ar="ممشى المرسى · الواجهة البحرية">Marina Walk · waterfront</span></button>
+      </div>
+      <div style="margin-top:1.6rem"><a class="btn btn-ghost" id="dir" href="#" target="_blank" rel="noopener" data-ar="الاتجاهات ↗">Get directions ↗</a></div>
+    </div>
+    <div class="map-w reveal" style="--d:.15s"><div id="map" role="region" aria-label="Map of AVÈRA studios in Dubai"></div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>AVÈRA</b><span data-ar="© <span id='yr'></span> تصميم مفهومي من CodeGrey">© <span id="yr"></span> Concept by CodeGrey</span></div></footer>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const nav=$('#nav'), burger=$('#burger'), drawer=$('#drawer');
+const isAr=()=>document.documentElement.lang==='ar';
+
+/* nav state */
+const onScroll=()=>nav.classList.toggle('solid',scrollY>20);
+onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+/* mobile menu */
+const setMenu=o=>{drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');drawer.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(!drawer.classList.contains('open')));
+$$('a',drawer).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:960px)').addEventListener('change',e=>e.matches&&setMenu(false));
+
+/* active link */
+const links=$$('.menu a.lk');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['services','about','gallery','reviews','visit'].forEach(i=>spy.observe($('#'+i)));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* services */
+const S=[
+ ['hair','Signature Cut & Blow-dry','قص وتجفيف مميز','Consultation, precision cut and a polished finish.','استشارة وقص دقيق وتصفيف أنيق.',75,280],
+ ['hair','Balayage & Gloss','بالياج ولمعان','Hand-painted highlights with a toning gloss.','هايلايت مرسوم يدويا مع طبقة لمعان.',180,950],
+ ['hair','Keratin Smoothing','علاج الكيراتين','A frizz-free, silky smooth finish for up to 12 weeks.','نعومة خالية من الهيشان حتى 12 أسبوعا.',150,1200],
+ ['hair','Repair Ritual','طقس الترميم','Deep bond-repair treatment for tired, coloured hair.','علاج عميق لترميم الشعر المصبوغ والمتعب.',60,380],
+ ['hair','Blow-dry & Styling','تجفيف وتصفيف','Smooth, curls or waves for any occasion.','تصفيف ناعم أو مموج لأي مناسبة.',45,180],
+ ['nails','Classic Manicure','مانيكير كلاسيكي','Shape, cuticle care, massage and polish.','تشكيل وعناية بالجلد وتدليك وطلاء.',45,120],
+ ['nails','Gel Manicure','مانيكير جل','Long-lasting gel colour with a glossy finish.','لون جل يدوم طويلا بلمعة عالية.',60,160],
+ ['nails','Spa Pedicure','باديكير سبا','Soak, exfoliation, massage and polish.','نقع وتقشير وتدليك وطلاء.',60,190],
+ ['nails','Nail Art, per set','فن الأظافر','Delicate hand-painted detail or minimal accents.','رسومات دقيقة أو لمسات بسيطة.',30,90],
+ ['skin','Radiance Facial','فيشال التألق','Cleanse, exfoliate and brighten for fresh, even skin.','تنظيف وتقشير وتفتيح لبشرة نضرة.',60,420],
+ ['skin','Hydra Glow Facial','فيشال الترطيب','Deep hydration with a plumping serum finish.','ترطيب عميق مع سيروم يمنح الامتلاء.',75,520],
+ ['skin','Clay Detox Ritual','طقس الطين','Purifying clay mask, scalp-to-shoulder massage.','ماسك الطين المنقي مع تدليك للرأس والكتفين.',50,360],
+ ['skin','Brow & Lash Lift','رفع الحواجب والرموش','Shaped, lifted brows and a natural curl for lashes.','حواجب مرفوعة ومحددة ورموش مجعدة طبيعيا.',60,300],
+ ['bridal','Bridal Hair Trial','تجربة تسريحة العروس','Plan and test your wedding look, with photos.','تخطيط وتجربة إطلالة الزفاف مع التصوير.',90,450],
+ ['bridal','Bridal Hair, Wedding Day','تسريحة يوم الزفاف','Your styling at the studio or on location.','تسريحتك في الصالون أو في موقعك.',120,1400],
+ ['bridal','Bridal Party Styling','تسريحات وصيفات العروس','Per guest, for bridesmaids and family.','للفرد، للوصيفات وأفراد العائلة.',60,480],
+ ['bridal','Pre-Wedding Glow Package','باقة التألق قبل الزفاف','Facial, manicure, pedicure and a blow-dry.','فيشال ومانيكير وباديكير وتجفيف.',240,1950]
+];
+let cat='hair';
+const fmt=n=>n.toLocaleString('en-US');
+const renderSvc=()=>{
+  const ar=isAr(), ul=$('#svcList');
+  ul.innerHTML=S.filter(s=>s[0]===cat).map((s,i)=>`<li style="--i:${i}"><h3>${ar?s[2]:s[1]}</h3><span class="svc-price"><small>${ar?'درهم':'AED'}</small>${fmt(s[6])}</span><p>${ar?s[4]:s[3]}</p><span class="svc-meta">${s[5]} ${ar?'دقيقة':'min'}</span></li>`).join('');
+  $$('.svc-fig img').forEach(im=>im.classList.toggle('on',im.dataset.c===cat));
+};
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.f;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSvc()}));
+
+/* today */
+const day=new Date().getDay();
+$$('#hrs li').forEach(li=>{if(li.dataset.d.split(',').includes(String(day))){li.classList.add('today');$('#todayHrs').textContent=li.lastElementChild.textContent}});
+
+/* map */
+const locs=[
+ {n:'AVÈRA Downtown',na:'أفيرا داون تاون',d:'Boulevard · near Dubai Mall',da:'البوليفارد · قرب دبي مول',c:[25.1972,55.2744]},
+ {n:'AVÈRA Jumeirah',na:'أفيرا جميرا',d:'Jumeirah 1 · near La Mer',da:'جميرا 1 · قرب لامير',c:[25.2330,55.2640]},
+ {n:'AVÈRA Marina',na:'أفيرا المرسى',d:'Marina Walk · waterfront',da:'ممشى المرسى · الواجهة البحرية',c:[25.0806,55.1403]}];
+const btns=$$('#locs button'), dir=$('#dir'); let M=null, MK=[];
+const select=(i,fly)=>{btns.forEach((b,k)=>b.classList.toggle('on',k===i));dir.href='https://www.google.com/maps/search/?api=1&query='+locs[i].c.join(',');
+  if(M){MK.forEach((m,k)=>{const e=m.getElement();e&&e.firstChild.classList.toggle('on',k===i)});if(fly){M.flyTo(locs[i].c,14,{duration:1.1});MK[i].openPopup()}}};
+if(window.L){
+  M=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(M);
+  const icon=L.divIcon({className:'',html:'<div class="pinm"></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-34]});
+  MK=locs.map((l,i)=>L.marker(l.c,{icon}).addTo(M).bindPopup('<b>'+l.n+'</b><br>'+l.d).on('click',()=>select(i,false)));
+  const fit=()=>{M.invalidateSize();M.fitBounds(L.latLngBounds(locs.map(l=>l.c)),{padding:[50,50]})};
+  fit();setTimeout(fit,500);addEventListener('resize',fit);
+  M.on('click',()=>M.scrollWheelZoom.enable());
+}else{$('#map').innerHTML='<p style="padding:2rem">Map unavailable. Use “Get directions”.</p>'}
+btns.forEach((b,i)=>b.addEventListener('click',()=>select(i,true)));
+select(0,false);
+
+/* reviews: native scroll-snap + auto-advance + arrows */
+(()=>{
+  const rv=$('#rv'),dots=$('#rvdots'),cards=$$('.rev',rv);let timer=null,hold=false;
+  const step=()=>cards[0].offsetWidth+parseFloat(getComputedStyle(rv).columnGap||19);
+  const pv=()=>Math.max(1,Math.round(rv.clientWidth/step()));
+  const n=()=>Math.max(1,cards.length-pv()+1);
+  const idx=()=>Math.min(n()-1,Math.round(Math.abs(rv.scrollLeft)/step()));
+  const sgn=()=>isAr()?-1:1;
+  const buildDots=()=>{dots.innerHTML='<i></i>'.repeat(n())};
+  const mark=()=>$$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===idx()));
+  const go=k=>{const m=n()-1;k=k>m?0:k<0?m:k;rv.scrollTo({left:sgn()*k*step(),behavior:'smooth'})};
+  const restart=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setInterval(()=>{if(!hold)go(idx()+1)},4500)};
+  $('.rv-next').onclick=()=>{go(idx()+1);restart()};
+  $('.rv-prev').onclick=()=>{go(idx()-1);restart()};
+  rv.addEventListener('scroll',mark,{passive:true});
+  ['mouseenter','focusin','touchstart'].forEach(e=>rv.addEventListener(e,()=>hold=true,{passive:true}));
+  ['mouseleave','focusout','touchend'].forEach(e=>rv.addEventListener(e,()=>{hold=false;restart()},{passive:true}));
+  rv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(idx()+sgn());restart()}if(e.key==='ArrowLeft'){go(idx()-sgn());restart()}});
+  addEventListener('resize',()=>{buildDots();mark()});
+  buildDots();mark();restart();
+  window._rvReset=()=>{rv.scrollTo({left:0});buildDots();mark()};
+})();
+
+/* language */
+const setLang=l=>{
+  const ar=l==='ar', h=document.documentElement;
+  h.lang=l; h.dir=ar?'rtl':'ltr';
+  $$('[data-ar]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=ar?el.dataset.ar:el.dataset.en});
+  $$('.lang').forEach(b=>b.textContent=ar?'EN':'عربي');
+  document.title=ar?'أفيرا — صالون نسائي، دبي':'AVÈRA — Ladies\' Salon, Dubai';
+  $('#yr').textContent=new Date().getFullYear();
+  const t=$('#hrs li.today');if(t)$('#todayHrs').textContent=t.lastElementChild.textContent;
+  renderSvc();
+  if(MK.length)MK.forEach((m,i)=>m.setPopupContent('<b>'+(ar?locs[i].na:locs[i].n)+'</b><br>'+(ar?locs[i].da:locs[i].d)));
+  if(window._rvReset)window._rvReset();
+  try{localStorage.setItem('avera-lang',l)}catch(e){}
+};
+$$('.lang').forEach(b=>b.addEventListener('click',()=>setLang(isAr()?'en':'ar')));
+renderSvc();$('#yr').textContent=new Date().getFullYear();
+let saved=null;try{saved=localStorage.getItem('avera-lang')}catch(e){}
+if(saved==='ar')setLang('ar');
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)}</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
