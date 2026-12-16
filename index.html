@@ -69,27 +69,49 @@ h3{font-size:1.35rem;line-height:1.2}
 
 /* nav */
 .nav{position:fixed;inset:var(--bar) 0 auto 0;z-index:60;height:var(--nav);transition:background .4s,box-shadow .4s}
-.nav.solid{background:rgba(246,243,236,.93);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.nav.solid{background:rgba(246,243,236,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .brand{display:flex;flex-direction:column;line-height:1;min-width:0}
 .brand b{font-family:var(--serif);font-weight:500;font-size:1.55rem;letter-spacing:.14em}
 .brand span{font-size:.62rem;letter-spacing:.06em;color:var(--forest);font-weight:600;margin-top:.3rem;white-space:nowrap}
-.menu{display:none;gap:2.2rem}
-.menu a{font-size:.8rem;font-weight:600;letter-spacing:.08em;position:relative;padding-block:.4rem}
-.menu a::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--forest);transform:scaleX(0);transition:transform .35s var(--ease)}
+.soc{display:none;gap:.6rem}
+.soc a,.drawer .soc a{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--forest);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s var(--ease)}
+.soc a:hover{background:var(--forest);color:var(--off);transform:translateY(-2px)}
+.soc svg{width:18px;height:18px}
+.menu-row{display:none}
+.menu{display:flex;justify-content:center;align-items:center;gap:2.4rem}
+.menu a{font-size:.85rem;font-weight:600;letter-spacing:.04em;position:relative;padding-block:.4rem}
+.menu a:not(.box)::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--forest);transform:scaleX(0);transition:transform .35s var(--ease)}
 .menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu a.box,.drawer a.box{border:1px solid var(--forest);border-radius:8px;padding:.55rem 1.1rem;color:var(--forest);font-weight:700;transition:background .3s,color .3s}
+.menu a.box:hover,.menu a.box.active,.drawer a.box:hover{background:var(--forest);color:var(--off)}
 .nav-r{display:flex;align-items:center;gap:.5rem}
 .lang{min-width:44px;min-height:40px;padding:0 .6rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:700}
 .lang:hover{background:var(--mist)}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+html[dir=rtl] .btn .arr{transform:scaleX(-1)}
+html[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
 .burger{width:44px;height:44px;display:grid;place-content:center;gap:5px}
 .burger i{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
 .burger[aria-expanded=true] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .burger[aria-expanded=true] i:nth-child(2){opacity:0}
 .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.drawer{position:fixed;inset:calc(var(--bar) + var(--nav)) 0 0 0;z-index:55;background:var(--ivory);padding:2rem var(--pad);display:flex;flex-direction:column;gap:.2rem;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s var(--ease),visibility .35s}
+.drawer{position:fixed;inset:calc(var(--bar) + 68px) 0 0 0;z-index:55;background:var(--ivory);padding:1.6rem var(--pad);display:flex;flex-direction:column;gap:.2rem;transform:translateY(-8px);opacity:0;visibility:hidden;overflow-y:auto;transition:opacity .35s,transform .35s var(--ease),visibility .35s}
 .drawer.open{opacity:1;transform:none;visibility:visible}
-.drawer a.dl{font-family:var(--serif);font-size:1.9rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
-@media(min-width:960px){.menu{display:flex}.burger,.drawer{display:none}}
+.drawer a.dl{font-family:var(--serif);font-size:1.8rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.drawer a.box{margin-top:1.2rem;text-align:center;font-family:var(--sans);font-size:.95rem;border-bottom:1px solid var(--forest)}
+.drawer .soc{display:flex;margin-top:1.4rem}
+@media(min-width:960px){
+  :root{--nav:132px}
+  .nav-top{height:80px;display:grid;grid-template-columns:1fr auto 1fr}
+  .soc{display:flex;justify-self:start}
+  .brand{align-items:center;text-align:center}
+  .nav-r{justify-self:end}
+  .burger,.drawer{display:none}
+  .menu-row{display:block;height:52px;border-top:1px solid var(--line)}
+  .menu-row .wrap{height:100%;display:flex;align-items:center;justify-content:center}
+}
 
 /* hero */
 .hero{height:100svh;min-height:640px;padding:calc(var(--bar) + var(--nav)) 12px 12px}
@@ -135,6 +157,14 @@ h3{font-size:1.35rem;line-height:1.2}
 .svc-meta{grid-column:1;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);font-weight:600}
 .note{margin-top:1.4rem;font-size:.82rem;color:var(--muted)}
 @media(min-width:960px){.svc{grid-template-columns:5fr 7fr;gap:4.5rem;align-items:start}.svc-fig{aspect-ratio:4/5;position:sticky;top:calc(var(--bar) + var(--nav) + 1.5rem)}}
+
+.offers{display:grid;gap:1rem}
+.offer{border:1px solid var(--line);border-radius:24px;padding:1.8rem;display:flex;flex-direction:column;gap:.5rem;background:var(--off)}
+.offer .label{color:var(--forest)}
+.offer b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.offer p{color:var(--muted);font-size:.95rem}
+html[dir=rtl] .offer b{font-family:var(--ar);font-weight:600}
+@media(min-width:760px){.offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}}
 
 /* about */
 .about{background:var(--mist)}
@@ -223,21 +253,22 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
 <div class="concept"><span data-ar="موقع تجريبي — تصميم مفهومي من CodeGrey. تريد موقعا لنشاطك؟">Sample website — concept design by <b>CodeGrey</b>. Want one for your business?</span><a id="cbar" href="https://wa.me/971504753239?text=Hi%2C%20I%20saw%20the%20AV%C3%88RA%20sample%20website%20and%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><span data-ar="راسلنا على واتساب">WhatsApp us</span> ↗</a></div>
 
 <header class="nav" id="nav">
-  <div class="wrap">
+  <div class="wrap nav-top">
+    <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="tel:+97145550142" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="mailto:hello@avera-salon.example" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div>
     <a class="brand" href="#home" aria-label="AVÈRA"><b data-ar="أفيرا">AVÈRA</b><span data-ar="تألقي بطريقتك الخاصة">Glow in your own way.</span></a>
-    <nav class="menu" aria-label="Main">
-      <a class="lk" href="#services" data-ar="الخدمات">Services</a>
-      <a class="lk" href="#about" data-ar="قصتنا">Our story</a>
-      <a class="lk" href="#gallery" data-ar="المعرض">Gallery</a>
-      <a class="lk" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
-      <a class="lk" href="#visit" data-ar="زورينا">Visit</a>
-    </nav>
     <div class="nav-r">
       <button class="lang" type="button" aria-label="Switch language">عربي</button>
-      <a class="btn btn-solid btn-sm" href="#visit" data-ar="احجزي الآن">Book now</a>
+      <a class="btn btn-solid btn-sm" href="#visit"><span data-ar="زورينا">Visit us</span> <span class="arr" aria-hidden="true">→</span></a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
     </div>
   </div>
+  <div class="menu-row"><div class="wrap"><nav class="menu" aria-label="Main">
+    <a class="lk" href="#services" data-ar="الخدمات">Services</a>
+    <a class="lk" href="#about" data-ar="قصتنا">Our story</a>
+    <a class="lk" href="#gallery" data-ar="المعرض">Gallery</a>
+    <a class="lk" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
+    <a class="lk box" href="#offers" data-ar="عروض خاصة">Special offers</a>
+  </nav></div></div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="dl" href="#services" data-ar="الخدمات">Services</a>
@@ -245,6 +276,8 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
   <a class="dl" href="#gallery" data-ar="المعرض">Gallery</a>
   <a class="dl" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
   <a class="dl" href="#visit" data-ar="زورينا">Visit</a>
+  <a class="box" href="#offers" data-ar="عروض خاصة">Special offers</a>
+  <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="tel:+97145550142" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="mailto:hello@avera-salon.example" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div>
 </div>
 
 <main>
@@ -255,7 +288,7 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
       <h1 data-ar="تألقي <em>بطريقتك</em> الخاصة">Glow in <em>your own</em> way.</h1>
       <p data-ar="قص وصبغ وعناية بالأظافر والبشرة وإطلالات العروس، بلمسة هادئة وأنيقة في قلب دبي.">Hair, nails, skin and bridal styling, delivered with a calm, considered touch in the heart of Dubai.</p>
       <div class="hero-cta">
-        <a class="btn btn-light" href="#visit" data-ar="احجزي موعدك">Book your visit</a>
+        <a class="btn btn-light" href="#visit" data-ar="اعثري على الصالون">Find the studio</a>
         <a class="btn btn-line" href="#services" data-ar="استكشفي الخدمات">Explore services</a>
       </div>
     </div>
@@ -291,6 +324,20 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
         <ul class="svc-list" id="svcList" aria-live="polite"></ul>
         <p class="note" data-ar="جميع الأسعار بالدرهم الإماراتي وتشمل ضريبة القيمة المضافة. تختلف الأسعار حسب طول الشعر.">All prices in AED, VAT included. Hair services vary by length and thickness.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <div class="reveal" style="max-width:36rem;margin-bottom:2.4rem">
+      <div class="eyebrow label"><span data-ar="عروض خاصة">Special offers</span></div>
+      <h2 data-ar="لمسات <em>مميزة</em> لضيفاتنا">Small <em>treats</em> for our guests</h2>
+    </div>
+    <div class="offers">
+      <article class="offer reveal"><span class="label" data-ar="الزيارة الأولى">First visit</span><b data-ar="خصم 15%">15% off</b><p data-ar="على أي خدمة شعر في زيارتك الأولى لدينا.">Any hair service on your first visit with us.</p></article>
+      <article class="offer reveal" style="--d:.1s"><span class="label" data-ar="أيام الأسبوع">Weekdays</span><b data-ar="خصم 10%">10% off</b><p data-ar="على الأظافر والبشرة من الاثنين إلى الخميس قبل الساعة 4 عصرا.">Nails and skin, Monday to Thursday before 4 pm.</p></article>
+      <article class="offer reveal" style="--d:.2s"><span class="label" data-ar="وصيفات العروس">Bridal party</span><b data-ar="تسريحة مجانية">One styling free</b><p data-ar="عند حجز أربع تسريحات أو أكثر لوصيفات العروس وعائلتها.">When four or more of your party are styled together.</p></article>
     </div>
   </div>
 </section>
@@ -397,7 +444,7 @@ matchMedia('(min-width:960px)').addEventListener('change',e=>e.matches&&setMenu(
 /* active link */
 const links=$$('.menu a.lk');
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['services','about','gallery','reviews','visit'].forEach(i=>spy.observe($('#'+i)));
+['services','offers','about','gallery','reviews','visit'].forEach(i=>spy.observe($('#'+i)));
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});

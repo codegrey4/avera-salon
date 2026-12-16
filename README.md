@@ -19,6 +19,8 @@ Add the Vercel link here after deploying.
 * Soft, elegant, editorial look in sage and ivory
 * Full-screen hero with a rounded colour frame and arched salon photo
 * Services menu with hair, nails, skin and bridal filters, priced in AED
+* Two-tier header with icon links and a boxed offers link
+* Special offers section
 * Captioned gallery
 * Auto-sliding reviews carousel with arrows and swipe
 * Interactive map of 3 salon locations in Dubai
