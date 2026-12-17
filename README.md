@@ -21,7 +21,7 @@ Add the Vercel link here after deploying.
 * Services menu with hair, nails, skin and bridal filters, priced in AED
 * Two-tier header with icon links and a boxed offers link
 * Special offers section
-* Captioned gallery
+* Captioned masonry gallery with mixed picture sizes
 * Auto-sliding reviews carousel with arrows and swipe
 * Interactive map of 3 salon locations in Dubai
 * English and Arabic (right-to-left) toggle
