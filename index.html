@@ -171,10 +171,13 @@ html[dir=rtl] .sub{translate:50% 0}
 @media(min-width:960px){.svc{grid-template-columns:5fr 7fr;gap:4.5rem;align-items:start}.svc-fig{aspect-ratio:4/5;position:sticky;top:calc(var(--nav) + 1.5rem)}}
 
 .offers{display:grid;gap:1rem}
-.offer{border:1px solid var(--line);border-radius:24px;padding:1.8rem;display:flex;flex-direction:column;gap:.5rem;background:var(--off)}
-.offer .label{color:var(--forest)}
-.offer b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
-.offer p{color:var(--muted);font-size:.95rem}
+.offer{border:1px solid rgba(246,243,236,.3);border-radius:24px;padding:1.8rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(246,243,236,.08)}
+.offer .label{color:var(--mist)}
+.offer b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1;color:var(--off)}
+.offer p{color:rgba(246,243,236,.88);font-size:.95rem}
+#offers{background:var(--forest);color:var(--off)}
+#offers .eyebrow{color:var(--mist)}
+#offers h2 em{color:var(--mist)}
 html[dir=rtl] .offer b{font-family:var(--ar);font-weight:600}
 @media(min-width:760px){.offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}}
 
@@ -369,7 +372,7 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
 
 <section id="offers">
   <div class="wrap">
-    <div class="reveal" style="max-width:36rem;margin-bottom:2.4rem">
+    <div class="reveal" style="max-width:48rem;margin-bottom:2.4rem">
       <div class="eyebrow label"><span data-ar="عروض خاصة">Special offers</span></div>
       <h2 data-ar="لمسات <em>مميزة</em> لضيفاتنا">Small <em>treats</em> for our guests</h2>
     </div>
