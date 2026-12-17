@@ -113,6 +113,18 @@ html[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
   .menu-row .wrap{height:100%;display:flex;align-items:center;justify-content:center}
 }
 
+.has-sub{position:relative;display:flex;align-items:center}
+.has-sub>a .car{display:inline-block;width:.45em;height:.45em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-inline-start:.45rem;transition:transform .3s var(--ease)}
+.has-sub:hover>a .car,.has-sub:focus-within>a .car{transform:translateY(1px) rotate(-135deg)}
+.sub{position:absolute;top:100%;inset-inline-start:50%;translate:-50% 0;min-width:190px;padding-top:.7rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s var(--ease),visibility .25s;z-index:70}
+html[dir=rtl] .sub{translate:50% 0}
+.sub ul{background:var(--off);border:1px solid var(--line);border-radius:16px;padding:.5rem;box-shadow:0 18px 40px rgba(38,48,43,.14)}
+.sub a{display:block;padding:.6rem 1rem;border-radius:10px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.sub a::after{display:none}
+.sub a:hover{background:var(--mist);color:var(--forest)}
+.has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.drawer .chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 0 .4rem;border-bottom:1px solid var(--line)}
+.drawer .chips a{padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.8rem;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
 /* hero */
 .hero{height:100svh;min-height:640px;padding:calc(var(--bar) + var(--nav)) 12px 12px}
 .hero-frame{position:relative;height:100%;border-radius:clamp(22px,3vw,40px);overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#6f8c78 0%,var(--forest) 45%,#2f453a 100%);color:#fff;display:flex;flex-direction:column;gap:1.4rem;padding:clamp(1.4rem,4vw,3.6rem)}
@@ -264,7 +276,13 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
   </div>
   <div class="menu-row"><div class="wrap"><nav class="menu" aria-label="Main">
         <a class="lk" href="#about" data-ar="قصتنا">Our story</a>
-    <a class="lk" href="#services" data-ar="خدماتنا">Our services</a>
+    <div class="has-sub"><a class="lk" href="#services"><span data-ar="خدماتنا">Our services</span><i class="car" aria-hidden="true"></i></a>
+      <div class="sub"><ul>
+        <li><a href="#services" data-cat="hair" data-ar="الشعر">Hair</a></li>
+        <li><a href="#services" data-cat="nails" data-ar="الأظافر">Nails</a></li>
+        <li><a href="#services" data-cat="skin" data-ar="البشرة">Skin</a></li>
+        <li><a href="#services" data-cat="bridal" data-ar="العروس">Bridal</a></li>
+      </ul></div></div>
     <a class="lk" href="#gallery" data-ar="المعرض">Gallery</a>
     <a class="lk" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
     <a class="lk box" href="#offers" data-ar="عروض خاصة">Special offers</a>
@@ -273,6 +291,7 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="dl" href="#about" data-ar="قصتنا">Our story</a>
   <a class="dl" href="#services" data-ar="خدماتنا">Our services</a>
+  <div class="chips"><a href="#services" data-cat="hair" data-ar="الشعر">Hair</a><a href="#services" data-cat="nails" data-ar="الأظافر">Nails</a><a href="#services" data-cat="skin" data-ar="البشرة">Skin</a><a href="#services" data-cat="bridal" data-ar="العروس">Bridal</a></div>
   <a class="dl" href="#gallery" data-ar="المعرض">Gallery</a>
   <a class="dl" href="#reviews" data-ar="آراء الضيفات">Reviews</a>
   <a class="dl" href="#visit" data-ar="زورينا">Visit</a>
@@ -337,7 +356,7 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
       <div class="svc-fig" aria-hidden="true">
         <img class="on" data-c="hair" src="images/gallery-balayage.jpg" alt="" loading="lazy">
         <img data-c="nails" style="object-position:40% 50%" src="images/svc-nails.jpg" alt="" loading="lazy">
-        <img data-c="skin" style="object-position:38% 50%" src="images/svc-skin.jpg" alt="" loading="lazy">
+        <img data-c="skin" style="object-position:55% 42%" src="images/svc-skin.jpg" alt="" loading="lazy">
         <img data-c="bridal" style="object-position:50% 25%" src="images/svc-bridal.jpg" alt="" loading="lazy">
       </div>
       <div>
@@ -373,7 +392,7 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
       <figure class="reveal" style="--d:.1s"><div class="im"><img src="images/gallery-bridal.jpg" alt="Bridal braided updo with pearl pins and a lace veil" loading="lazy"></div><figcaption><b data-ar="تسريحة العروس">The bridal updo</b><span data-ar="جدائل ولآلئ تحت طرحة من الدانتيل">Braids, pearls and a lace veil</span></figcaption></figure>
       <figure class="reveal" style="--d:.2s"><div class="im"><img src="images/story-bun.jpg" alt="A woman with a sleek low bun, seen from behind" loading="lazy"></div><figcaption><b data-ar="كعكة ناعمة">Soft low bun</b><span data-ar="أنيقة ومرتبة بلا تكلف">Sleek, polished and effortless</span></figcaption></figure>
       <figure class="reveal"><div class="im"><img src="images/svc-nails.jpg" alt="Manicured hands with soft nude polish on a linen towel" loading="lazy" style="object-position:40% 50%"></div><figcaption><b data-ar="مانيكير ناعم">Soft nude manicure</b><span data-ar="درجات هادئة تناسب كل مناسبة">Quiet tones for every occasion</span></figcaption></figure>
-      <figure class="reveal" style="--d:.1s"><div class="im"><img src="images/svc-skin.jpg" alt="Close-up of a facial mask being applied with a brush" style="object-position:38% 50%" loading="lazy"></div><figcaption><b data-ar="طقس العناية بالبشرة">The facial ritual</b><span data-ar="تنقية عميقة وبشرة متوهجة">Deep purifying for a clear glow</span></figcaption></figure>
+      <figure class="reveal" style="--d:.1s"><div class="im"><img src="images/gallery-skin.jpg" alt="Close-up of a facial mask being applied with a brush" style="object-position:38% 50%" loading="lazy"></div><figcaption><b data-ar="طقس العناية بالبشرة">The facial ritual</b><span data-ar="تنقية عميقة وبشرة متوهجة">Deep purifying for a clear glow</span></figcaption></figure>
       <figure class="reveal" style="--d:.2s"><div class="im"><img src="images/gallery-salon.jpg" alt="Salon interior with green panelled walls, glowing round mirrors and cream chairs" loading="lazy" style="object-position:28% 50%"></div><figcaption><b data-ar="الاستوديو">The studio</b><span data-ar="رخام ونحاس وإضاءة هادئة">Marble, brass and soft light</span></figcaption></figure>
     </div>
   </div>
@@ -479,6 +498,8 @@ const renderSvc=()=>{
   $$('.svc-fig img').forEach(im=>im.classList.toggle('on',im.dataset.c===cat));
 };
 $$('.tab').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.f;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSvc()}));
+
+$$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{const t=$('.tab[data-f="'+a.dataset.cat+'"]');if(t)t.click();if(document.activeElement)document.activeElement.blur()}));
 
 /* today */
 const day=new Date().getDay();
