@@ -4,7 +4,7 @@ A concept website for a fictional ladies' salon in Dubai, UAE. Built as a sample
 
 ## Live Website
 
-Add the Vercel link here after deploying.
+[avera-ladies-salon.vercel.app](https://avera-ladies-salon.vercel.app/)
 
 ## Built With
 
