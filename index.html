@@ -196,16 +196,22 @@ html[dir=rtl] .offer b{font-family:var(--ar);font-weight:600}
 
 /* gallery */
 .gal-head{max-width:36rem;margin-bottom:2.6rem}
-.gal{column-count:2;column-gap:.8rem}
-.gal figure{position:relative;break-inside:avoid;margin:0 0 .8rem;border-radius:18px;overflow:hidden;background:var(--mist)}
-.gal figure .im{border-radius:0}
-.gal figure img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.gal-wrap{container-type:inline-size;max-width:1000px;margin-inline:auto}
+.gal-head{max-width:none}
+.gal-head .eyebrow{justify-content:center}
+.gal-head .eyebrow::after{content:"";width:2rem;height:1px;background:currentColor}
+.gal{--g:.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);grid-auto-rows:calc((100cqw - var(--g))/7.2 - var(--g))}
+.gal figure{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--mist);grid-column:var(--mc);grid-row:var(--mr)/span var(--ms)}
+.gal figure .im{position:absolute;inset:0;border-radius:0}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .gal figure:hover img{transform:scale(1.05)}
-.gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.6rem .9rem .8rem;color:#fff;background:linear-gradient(180deg,rgba(38,48,43,0),rgba(38,48,43,.78));pointer-events:none}
-.gal figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:.98rem;line-height:1.25;color:#fff}
-.gal figcaption span{display:none;font-size:.78rem;color:rgba(255,255,255,.9);line-height:1.4}
-@media(min-width:760px){.gal{column-count:3;column-gap:1rem}.gal figure{margin-bottom:1rem}.gal figcaption b{font-size:1.05rem}}
-@media(min-width:1100px){.gal{column-count:4}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem .8rem .7rem;color:#fff;background:linear-gradient(180deg,rgba(38,48,43,0),rgba(38,48,43,.78));pointer-events:none}
+.gal figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:.95rem;line-height:1.25;color:#fff}
+.gal figcaption span{display:none;font-size:.78rem;color:rgba(255,255,255,.92);line-height:1.4}
+@media(min-width:760px){.gal{--g:1rem;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:calc((100cqw - 2*var(--g))/18 - var(--g))}
+  .gal figure{border-radius:20px;grid-column:var(--dc);grid-row:var(--dr)/span var(--ds)}
+  .gal figcaption{padding:3rem 1rem .9rem}
+  .gal figcaption b{font-size:1.05rem}
   .gal figcaption span{display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s var(--ease),opacity .4s}
   .gal figure:hover figcaption span{max-height:3rem;opacity:1}}
 @media(hover:none){.gal figcaption span{display:none!important}}
@@ -392,22 +398,21 @@ html[dir=rtl] .hero-in h1{max-width:14ch}
 
 <section id="gallery">
   <div class="wrap">
-    <div class="gal-head reveal">
+    <div class="gal-head reveal" style="text-align:center;margin-inline:auto">
       <div class="eyebrow label"><span data-ar="المعرض">Gallery</span></div>
       <h2 data-ar="لمحات من <em>أفيرا</em>">A glimpse of <em>AVÈRA</em></h2>
     </div>
-    <div class="gal">
-      <figure class="reveal"><div class="im"><img src="images/g-pony.jpg" width="741" height="888" alt="A woman with a high, wavy ponytail seen from behind" loading="lazy"></div><figcaption><b data-ar="ذيل الحصان العالي">The high pony</b><span data-ar="مرفوع ومصقول ومليء بالحركة">Lifted, polished and full of movement</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.1s"><div class="im"><img src="images/g-makeup1.jpg" width="688" height="950" alt="Soft rosy makeup with a feathered wing and pearl earring" loading="lazy"></div><figcaption><b data-ar="مكياج ناعم">Soft glam</b><span data-ar="درجات وردية وخط عين خفيف">Rosy tones and a feathered wing</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.2s"><div class="im"><img src="images/g-ombre.jpg" width="646" height="994" alt="Long caramel ombre waves seen from behind" loading="lazy"></div><figcaption><b data-ar="تدرج الكراميل">Caramel melt</b><span data-ar="تدرج سلس بأبعاد دافئة">A seamless ombre with warm dimension</span></figcaption></figure>
-      <figure class="reveal"><div class="im"><img src="images/g-braid.jpg" width="731" height="888" alt="Half-up hair with a soft braid and a pearl hair clip" loading="lazy"></div><figcaption><b data-ar="نصف مرفوع بدبوس لؤلؤ">Half-up with a pearl clip</b><span data-ar="جديلة ناعمة بدبوس أنيق">A soft braid, finished with a keepsake clip</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.1s"><div class="im"><img src="images/g-eye.jpg" width="694" height="541" alt="Close-up of warm shimmer eyeshadow and a precise liner" loading="lazy"></div><figcaption><b data-ar="تفاصيل العين">Eyes, in detail</b><span data-ar="لمعة دافئة وخط دقيق">Warm shimmer with a precise liner</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.2s"><div class="im"><img src="images/g-blonde.jpg" width="646" height="994" alt="Honey blonde highlights framing the face" loading="lazy"></div><figcaption><b data-ar="أشقر عسلي">Honey blonde</b><span data-ar="خصلات تحيط بالوجه">Face-framing highlights</span></figcaption></figure>
-      <figure class="reveal"><div class="im"><img src="images/gallery-salon.jpg" width="1024" height="1024" alt="Salon interior with green panelled walls, glowing round mirrors and cream chairs" loading="lazy" style="object-position:28% 50%"></div><figcaption><b data-ar="الاستوديو">The studio</b><span data-ar="رخام ونحاس وإضاءة هادئة">Marble, brass and soft light</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.1s"><div class="im"><img src="images/g-makeup2.jpg" width="694" height="950" alt="Luminous evening makeup with a glossy lip and pearl drop earring" loading="lazy"></div><figcaption><b data-ar="إطلالة السهرة">Evening glow</b><span data-ar="بشرة مشرقة وشفاه لامعة">Luminous skin and a glossy lip</span></figcaption></figure>
-      <figure class="reveal" style="--d:0.2s"><div class="im"><img src="images/g-burgundy.jpg" width="662" height="994" alt="Deep burgundy hair colour in long glossy layers" loading="lazy"></div><figcaption><b data-ar="عنابي عميق">Deep burgundy</b><span data-ar="لون غني ولامع">Rich, glossy colour</span></figcaption></figure>
-      <figure class="reveal"><div class="im"><img src="images/g-bow.jpg" width="741" height="741" alt="Dark wavy hair with a cream organza bow" loading="lazy"></div><figcaption><b data-ar="فيونكة من الأورجانزا">Organza bow</b><span data-ar="لمسة رومانسية للموجات المنسدلة">A romantic finish for loose waves</span></figcaption></figure>
-    </div>
+    <div class="gal-wrap"><div class="gal">
+      <figure class="reveal" style="--mc:1;--mr:1;--ms:5;--dc:2;--dr:17;--ds:7"><div class="im"><img src="images/g-pony.jpg" style="object-position:50% 25%" width="741" height="888" alt="A woman with a high, wavy ponytail seen from behind" loading="lazy"></div><figcaption><b data-ar="ذيل الحصان العالي">The high pony</b><span data-ar="مرفوع ومصقول ومليء بالحركة">Lifted, polished and full of movement</span></figcaption></figure>
+      <figure class="reveal" style="--mc:2;--mr:1;--ms:5;--dc:1;--dr:1;--ds:8"><div class="im"><img src="images/g-makeup1.jpg" style="object-position:50% 35%" width="688" height="950" alt="Soft rosy makeup with a feathered wing and pearl earring" loading="lazy"></div><figcaption><b data-ar="مكياج ناعم">Soft glam</b><span data-ar="درجات وردية وخط عين خفيف">Rosy tones and a feathered wing</span></figcaption></figure>
+      <figure class="reveal" style="--mc:1;--mr:6;--ms:6;--dc:1;--dr:15;--ds:9"><div class="im"><img src="images/g-ombre.jpg" style="object-position:50% 40%" width="646" height="994" alt="Long caramel ombre waves seen from behind" loading="lazy"></div><figcaption><b data-ar="تدرج الكراميل">Caramel melt</b><span data-ar="تدرج سلس بأبعاد دافئة">A seamless ombre with warm dimension</span></figcaption></figure>
+      <figure class="reveal" style="--mc:1;--mr:12;--ms:5;--dc:3;--dr:9;--ds:7"><div class="im"><img src="images/g-braid.jpg" style="object-position:50% 35%" width="731" height="888" alt="Half-up hair with a soft braid and a pearl hair clip" loading="lazy"></div><figcaption><b data-ar="نصف مرفوع بدبوس لؤلؤ">Half-up with a pearl clip</b><span data-ar="جديلة ناعمة بدبوس أنيق">A soft braid, finished with a keepsake clip</span></figcaption></figure>
+      <figure class="reveal" style="--mc:2;--mr:6;--ms:3;--dc:1;--dr:9;--ds:6"><div class="im"><img src="images/g-eye.jpg" style="object-position:50% 50%" width="694" height="541" alt="Close-up of warm shimmer eyeshadow and a precise liner" loading="lazy"></div><figcaption><b data-ar="تفاصيل العين">Eyes, in detail</b><span data-ar="لمعة دافئة وخط دقيق">Warm shimmer with a precise liner</span></figcaption></figure>
+      <figure class="reveal" style="--mc:1;--mr:17;--ms:6;--dc:2;--dr:1;--ds:9"><div class="im"><img src="images/g-blonde.jpg" style="object-position:50% 30%" width="646" height="994" alt="Honey blonde highlights framing the face" loading="lazy"></div><figcaption><b data-ar="أشقر عسلي">Honey blonde</b><span data-ar="خصلات تحيط بالوجه">Face-framing highlights</span></figcaption></figure>
+      <figure class="reveal" style="--mc:2;--mr:18;--ms:5;--dc:3;--dr:1;--ds:8"><div class="im"><img src="images/g-makeup2.jpg" style="object-position:50% 30%" width="694" height="950" alt="Luminous evening makeup with a glossy lip and pearl drop earring" loading="lazy"></div><figcaption><b data-ar="إطلالة السهرة">Evening glow</b><span data-ar="بشرة مشرقة وشفاه لامعة">Luminous skin and a glossy lip</span></figcaption></figure>
+      <figure class="reveal" style="--mc:2;--mr:9;--ms:5;--dc:3;--dr:16;--ds:8"><div class="im"><img src="images/g-burgundy.jpg" style="object-position:50% 30%" width="662" height="994" alt="Deep burgundy hair colour in long glossy layers" loading="lazy"></div><figcaption><b data-ar="عنابي عميق">Deep burgundy</b><span data-ar="لون غني ولامع">Rich, glossy colour</span></figcaption></figure>
+      <figure class="reveal" style="--mc:2;--mr:14;--ms:4;--dc:2;--dr:10;--ds:7"><div class="im"><img src="images/g-bow.jpg" style="object-position:50% 30%" width="741" height="741" alt="Dark wavy hair with a cream organza bow" loading="lazy"></div><figcaption><b data-ar="فيونكة من الأورجانزا">Organza bow</b><span data-ar="لمسة رومانسية للموجات المنسدلة">A romantic finish for loose waves</span></figcaption></figure>
+    </div></div>
   </div>
 </section>
 
